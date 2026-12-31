@@ -18,6 +18,10 @@ pip install yitizi
 >>> import yitizi
 >>> yitizi.get('和')
 ['咊', '龢']
+>>> yitizi.get('苧')
+['苎', '薴']
+>>> yitizi.get_variants('苧')  # The input is known to be the orthodox form.
+['苎']
 ```
 
 ### JavaScript (Node.js)

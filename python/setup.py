@@ -43,7 +43,7 @@ setup(
     packages=find_packages('src'),
     package_dir={'': 'src'},
     package_data={
-        'yitizi': ['yitizi.json'],
+        'yitizi': ['yitizi.json', 'orthodox.json'],
     },
     include_package_data=True,
     python_requires='>=3.5, <4',

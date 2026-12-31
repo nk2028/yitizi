@@ -42,6 +42,8 @@ def make_graph(
     equivalents: UnionFind[str],
     intersecting_groups: set[str],
     simplifications: dict[str, set[str]],
+    *,
+    orthodox_only: bool = False,
 ) -> Graph[str]:
     graph: Graph[str] = {}
 
@@ -61,6 +63,11 @@ def make_graph(
     for trad_char, simps in simplifications.items():
         trads = [trad_char]
         trads.extend(graph_without_simp.get(trad_char, []))
+        if orthodox_only:
+            # Follow simplification edges only from the traditional form.
+            for trad in trads:
+                graph.setdefault(trad, set()).update(simps - {trad})
+            continue
         connect_groups(graph, trads, simps)
         connect_all(graph, list(simps))
 
